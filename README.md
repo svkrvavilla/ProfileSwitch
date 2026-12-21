@@ -4,6 +4,14 @@ A lightweight, native macOS menu bar app (macOS 14+) to pick your default **brow
 
 Website: [profileswitch.vavilla.net](https://profileswitch.vavilla.net) · Bundle ID: `net.vavilla.profileswitch`
 
+## Install
+
+Download the latest signed and notarized DMG from **[GitHub Releases](https://github.com/svkrvavilla/ProfileSwitch/releases/latest)**:
+
+1. Open `ProfileSwitch-1.0.0.dmg` and drag **ProfileSwitch.app** into **Applications**.
+2. Launch **ProfileSwitch** from Applications — the build is already **Developer ID-signed, Apple notarized, and stapled**, so it opens directly without Gatekeeper warnings.
+3. Click the menu bar icon and choose **Set Default** if you want ProfileSwitch to route your `http`/`https` links.
+
 ## Features
 
 - **Compact menu bar popover** — Click any profile row to make it your silent default for unmatched links, or click **`↗`** to open a window for that profile directly.
@@ -29,7 +37,9 @@ Website: [profileswitch.vavilla.net](https://profileswitch.vavilla.net) · Bundl
 - **Full Disk Access (optional on macOS 27.3+)**: Apple tightened access to Chrome, Brave, Edge, and Firefox data under `~/Library/Application Support/`, removed the `Privacy_AllFiles` deep-link anchor, and introduced multi-step folder-scoped Full Disk Access prompts (`Choose Folders` vs `Bypass System Protections`). Open **ProfileSwitch Settings → Permissions** for step-by-step instructions, exact browser folder paths, and live access status — or add **Manual Profiles** right below to route profiles with zero Full Disk Access.
 - Signed builds (Developer ID / Apple Development) keep your Full Disk Access grant across app updates. Ad-hoc builds change their code-signature hash on every rebuild.
 
-## Build, Sign & Release
+## Build from Source
+
+Only needed if you want to modify or compile ProfileSwitch yourself.
 
 ```bash
 chmod +x scripts/build.sh
@@ -43,7 +53,7 @@ chmod +x scripts/build.sh
 4. Signs with your `Developer ID Application` certificate (with `--options runtime --timestamp`), falling back to `Apple Development` or ad-hoc `-`.
 5. Installs to `/Applications/ProfileSwitch.app`, registers with Launch Services, and launches it.
 
-### Packaging a GitHub Release
+### Packaging a Release (Maintainers)
 
 ```bash
 # Optional: store notarization credentials once
