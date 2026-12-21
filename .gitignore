@@ -1,0 +1,11 @@
+.build/
+dist/
+*.app
+*.dmg
+*.zip
+*.iconset
+.DS_Store
+Icon?
+.swiftpm/
+xcuserdata/
+*.xcodeproj
