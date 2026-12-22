@@ -490,13 +490,19 @@ h3 {
   }
 
   .section {
-    scroll-margin-top: 124px;
+    scroll-margin-top: 112px;
   }
 
   .header-nav {
     width: 100%;
-    flex-wrap: wrap;
-    gap: 10px 14px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .header-nav a {
+    font-size: 0.82rem;
+    white-space: nowrap;
   }
 
   .hero {
@@ -530,6 +536,29 @@ h3 {
   .specs div {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-nav a {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .header-nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 12px;
+  }
+
+  .header-nav a {
+    font-size: 0.86rem;
+    white-space: normal;
+  }
+
+  .section {
+    scroll-margin-top: 136px;
   }
 }
 
