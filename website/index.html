@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProfileSwitch — Every link. The right profile.</title>
+  <meta name="description" content="Native macOS menu bar app to set a default browser profile in one click, launch any profile directly, and route links with rules. Free, MIT, notarized DMG.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ProfileSwitch — Every link. The right profile.">
+  <meta property="og:description" content="Native macOS menu bar app to pick your default browser profile in one click, launch profiles directly, and auto-route links with rules. Free, MIT, Apple notarized.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/svkrvavilla/ProfileSwitch/main/website/rules-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ProfileSwitch — Every link. The right profile.">
+  <meta name="twitter:description" content="Native macOS menu bar app to pick your default browser profile in one click, launch profiles directly, and auto-route links with rules. Free, MIT, Apple notarized.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/svkrvavilla/ProfileSwitch/main/website/rules-preview.png">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="app-icon.png" width="36" height="36" alt="">
+        <span>ProfileSwitch</span>
+      </a>
+      <nav class="header-nav" aria-label="Page">
+        <a href="#preview">Preview</a>
+        <a href="#how">How it works</a>
+        <a href="#browsers">Browsers</a>
+        <a href="#download">Download</a>
+        <a class="nav-github" href="https://github.com/svkrvavilla/ProfileSwitch">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <img class="hero-icon" src="app-icon.png" width="128" height="128" alt="ProfileSwitch app icon">
+        <p class="eyebrow">macOS menu bar app</p>
+        <h1>Every link. The right profile.</h1>
+        <p class="lede">
+          ProfileSwitch is a lightweight native app that lives in the menu bar.
+          Pick a default <strong>browser + profile</strong> in one click, launch any profile directly,
+          and route incoming links with rules.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/svkrvavilla/ProfileSwitch/releases/download/v1.0.0/ProfileSwitch-1.0.0.dmg">Download DMG</a>
+          <a class="btn btn-secondary" href="https://github.com/svkrvavilla/ProfileSwitch">View on GitHub</a>
+        </div>
+        <ul class="facts">
+          <li>macOS 14+</li>
+          <li>Apple Silicon DMG</li>
+          <li>Free, MIT</li>
+          <li>Notarized</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section showcase-section" id="preview" aria-label="App screenshots">
+      <div class="wrap">
+        <div class="showcase-grid">
+          <figure class="shot shot-popover">
+            <img src="popover-preview.png" width="640" height="944" alt="ProfileSwitch menu bar popover showing pinned profiles, active default Brave Work profile, and collapsible browser groups using sample accounts">
+            <figcaption>Compact 320&nbsp;pt menu bar popover (sample data)</figcaption>
+          </figure>
+          <figure class="shot shot-rules">
+            <img src="rules-preview.png" width="1560" height="844" alt="ProfileSwitch Settings window on the Rules tab showing link routing rules for Slack, GitHub, Figma, Linear, and a live URL match tester using sample data">
+            <figcaption>Dedicated Settings window with routing rules &amp; live URL tester</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="wrap narrow">
+        <h2>macOS sets a default browser. Not a default profile.</h2>
+        <p>
+          The system default is one app — Chrome, Brave, Safari — never Work, Personal, or Client.
+          Chromium browsers often open an external link in whichever profile was focused last,
+          so a click from Slack, Mail, Terminal, or Discord lands in the wrong account.
+        </p>
+        <p>
+          ProfileSwitch registers as the <code>http</code>/<code>https</code> handler, then sends each
+          unmatched link to the browser profile you chose.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="wrap">
+        <h2>One click to switch. Rules when you need them.</h2>
+        <div class="cards">
+          <article class="card">
+            <p class="card-kicker">Default</p>
+            <h3>1-click default profile</h3>
+            <p>
+              Click any profile row in the 320&nbsp;pt menu bar popover to make that
+              exact browser and profile the silent default for unmatched links.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Launch</p>
+            <h3>Direct launch with ↗</h3>
+            <p>
+              Click <span class="glyph" aria-hidden="true">↗</span> on the same row to open a window
+              for that profile. No URL required, even if another profile of the same browser is already open.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Rules</p>
+            <h3>Per-link routing</h3>
+            <p>
+              Match host, path, URL text, regex, or the source app. Combine conditions with
+              ALL, ANY, and NOT. Ambiguous links can open a compact Ask picker instead.
+            </p>
+          </article>
+        </div>
+        <ul class="rule-notes">
+          <li>Eight condition types: host equals, host ends with, URL contains, path equals, path starts with, path contains, URL regex, and source app.</li>
+          <li>Source-app matching uses AppleEvents. Chromium, Firefox, and source-app routing need no Accessibility permission.</li>
+          <li>Rules can be reordered, tested against a live URL, and imported or exported as JSON.</li>
+          <li>Built-in <strong>Launch at Login</strong> toggle (via native <code>SMAppService</code>) keeps ProfileSwitch ready after every restart.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="browsers">
+      <div class="wrap">
+        <h2>35 browsers</h2>
+        <p class="section-lead">Chromium and Firefox profiles are read from each browser’s own profile store. Safari profiles are read when Full Disk Access is granted. Four browsers are routed as whole apps.</p>
+        <div class="browser-groups">
+          <div class="browser-group">
+            <h3>Chromium <span>22</span></h3>
+            <p>Brave, Brave Beta, Brave Nightly, Google Chrome, Chrome Beta, Chrome Dev, Chrome Canary, Chromium, Microsoft Edge, Edge Beta, Edge Canary, Vivaldi, Opera, Opera GX, Opera Developer, Arc, Dia, Helium, ego lite, Comet, Sidekick, Wavebox</p>
+          </div>
+          <div class="browser-group">
+            <h3>Firefox / Gecko <span>7</span></h3>
+            <p>Firefox, Firefox Developer Edition, Firefox Nightly, Zen, LibreWolf, Floorp, Waterfox</p>
+          </div>
+          <div class="browser-group">
+            <h3>Safari <span>2</span></h3>
+            <p>Safari, Safari Technology Preview</p>
+          </div>
+          <div class="browser-group">
+            <h3>Whole-app <span>4</span></h3>
+            <p>Tor Browser, Orion, DuckDuckGo, SigmaOS</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="download">
+      <div class="wrap narrow">
+        <h2>Download the notarized DMG</h2>
+        <p>
+          Version 1.0.0 is Developer ID signed, Apple notarized, and stapled.
+          Open the DMG, drag ProfileSwitch into Applications, and launch it.
+          Gatekeeper accepts the notarized build.
+        </p>
+        <ol class="install">
+          <li>Download <code>ProfileSwitch-1.0.0.dmg</code>.</li>
+          <li>Open the disk image and drag <strong>ProfileSwitch.app</strong> into Applications.</li>
+          <li>Launch ProfileSwitch from Applications. Click the menu bar icon, then <strong>Set Default</strong> if you want it to route <code>http</code>/<code>https</code> links.</li>
+        </ol>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/svkrvavilla/ProfileSwitch/releases/download/v1.0.0/ProfileSwitch-1.0.0.dmg">Download DMG</a>
+          <a class="btn btn-secondary" href="https://github.com/svkrvavilla/ProfileSwitch">View on GitHub</a>
+        </div>
+        <dl class="specs">
+          <div>
+            <dt>Requires</dt>
+            <dd>macOS 14 or later</dd>
+          </div>
+          <div>
+            <dt>Prebuilt DMG</dt>
+            <dd>Apple Silicon (<code>arm64</code>) only. Intel Macs can build from source with <code>./scripts/build.sh</code>.</dd>
+          </div>
+          <div>
+            <dt>License</dt>
+            <dd>Free and open source under the MIT License.</dd>
+          </div>
+          <div>
+            <dt>SHA-256</dt>
+            <dd><code class="hash">f4293f1b0b54df0b1afcf407f87578fd2ee16fc3ffb39317df48cb570eb8bb2b</code></dd>
+          </div>
+        </dl>
+        <p class="fine">
+          Full Disk Access is optional and used for automatic profile discovery when macOS restricts browser data folders.
+          Named Safari profiles need optional Automation permission. Manual Chromium and Firefox profiles can be added with no extra permissions.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>ProfileSwitch 1.0.0 · MIT License · Sai Vinay Kumar Reddy Vavilla</p>
+      <p>
+        <a href="https://github.com/svkrvavilla/ProfileSwitch">github.com/svkrvavilla/ProfileSwitch</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
